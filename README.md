@@ -49,7 +49,7 @@ make app       # dist/KeyNudge.app
 
 | Path | What it is |
 |---|---|
-| `Sources/KeyNudge/App.swift` | `@main` + `MenuBarExtra`, assembly only |
+| `Sources/KeyNudge/main.swift` | AppKit shell: NSStatusItem + NSPopover, assembly only |
 | `Sources/KeyNudgeCore/MenuTracker.swift` | Accessibility plumbing: AXObserver, key monitor |
 | `Sources/KeyNudgeCore/ShortcutFormatter.swift` | AX key-equivalent → "⇧⌘T" (pure, tested) |
 | `Sources/KeyNudgeCore/AppState.swift` | counters → nudges → persistence (pure, tested) |

@@ -154,7 +154,13 @@ public final class AppState: ObservableObject {
     }
 
     public func refreshPermission() {
-        isTrusted = MenuTracker.isTrusted
+        // Assign only on change: every @Published write re-renders observers,
+        // and a timer republishing an unchanged `false` every 2 seconds is
+        // exactly the kind of pointless churn that destabilizes menu bar UI.
+        let trusted = MenuTracker.isTrusted
+        if trusted != isTrusted {
+            isTrusted = trusted
+        }
     }
 
     private func startTracker() {
